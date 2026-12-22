@@ -55,11 +55,8 @@ $("loginForm").addEventListener("submit", async (event) => {
 $("logoutButton").addEventListener("click", async () => {
   try { await signOut(auth); } catch (error) { $("authMessage").textContent = "Logout नहीं हो पाया।"; }
 });
-let authCheckComplete = false;
-
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
-    authCheckComplete = true;
     $("authStage").style.display = "grid";
     $("appContent").style.display = "none";
     return;
@@ -68,18 +65,33 @@ onAuthStateChanged(auth, async (user) => {
   try {
     await user.reload();
 
-    if (!auth.currentUser) {
+    const currentUser = auth.currentUser;
+
+    if (!currentUser) {
       $("authStage").style.display = "grid";
       $("appContent").style.display = "none";
       return;
     }
 
-    authCheckComplete = true;
     $("authStage").style.display = "none";
     $("appContent").style.display = "block";
 
     $("welcomeUser").textContent =
-      "स्वागत है, " + (user.displayName || user.email) + "!";
+      "स्वागत है, " +
+      (currentUser.displayName || currentUser.email) + "!";
+
+    const profileRef = doc(db, "users", currentUser.uid);
+    const snapshot = await getDoc(profileRef);
+
+    if (!snapshot.exists()) {
+      await setDoc(profileRef, {
+        uid: currentUser.uid,
+        displayName: currentUser.displayName || "",
+        email: currentUser.email || "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    }
 
   } catch (error) {
     console.error("Authentication error:", error);
@@ -87,6 +99,7 @@ onAuthStateChanged(auth, async (user) => {
     $("appContent").style.display = "none";
   }
 });
+
 
     const profileRef = doc(db,"users",user.uid);
     const snapshot = await getDoc(profileRef);
