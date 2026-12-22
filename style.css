@@ -174,3 +174,19 @@ footer { margin-top: 30px; color: #c9c9d6; font-size: 13px; }
 .game-card:nth-child(4) h3 {
     background: linear-gradient(135deg, #2196f3, #0d47a1);
 }
+
+
+.auth-message {
+  margin-top: 14px;
+  min-height: 22px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ff6b6b;
+  text-align: center;
+}
+.auth-message:not(:empty) {
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid rgba(255, 107, 107, 0.55);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
