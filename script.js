@@ -55,16 +55,39 @@ $("loginForm").addEventListener("submit", async (event) => {
 $("logoutButton").addEventListener("click", async () => {
   try { await signOut(auth); } catch (error) { $("authMessage").textContent = "Logout नहीं हो पाया।"; }
 });
+let authCheckComplete = false;
+
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
+    authCheckComplete = true;
     $("authStage").style.display = "grid";
     $("appContent").style.display = "none";
     return;
   }
-  $("authStage").style.display = "none";
-  $("appContent").style.display = "block";
-  $("welcomeUser").textContent = "स्वागत है, " + (user.displayName || user.email) + "!";
+
   try {
+    await user.reload();
+
+    if (!auth.currentUser) {
+      $("authStage").style.display = "grid";
+      $("appContent").style.display = "none";
+      return;
+    }
+
+    authCheckComplete = true;
+    $("authStage").style.display = "none";
+    $("appContent").style.display = "block";
+
+    $("welcomeUser").textContent =
+      "स्वागत है, " + (user.displayName || user.email) + "!";
+
+  } catch (error) {
+    console.error("Authentication error:", error);
+    $("authStage").style.display = "grid";
+    $("appContent").style.display = "none";
+  }
+});
+
     const profileRef = doc(db,"users",user.uid);
     const snapshot = await getDoc(profileRef);
     if (!snapshot.exists()) {
