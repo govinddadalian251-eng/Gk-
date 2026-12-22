@@ -17,6 +17,7 @@ $("showSignup").addEventListener("click", () => showAuthForm("signup"));
 function authError(error) {
   const messages = {
     "auth/invalid-credential":"ईमेल या पासवर्ड सही नहीं है।",
+    "auth/wrong-password":"पासवर्ड सही नहीं है।",
     "auth/email-already-in-use":"यह ईमेल पहले से रजिस्टर्ड है।",
     "auth/weak-password":"पासवर्ड कम से कम 6 अक्षरों का रखें।",
     "auth/invalid-email":"ईमेल पता सही नहीं है।",
