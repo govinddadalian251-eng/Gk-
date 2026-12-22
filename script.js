@@ -310,3 +310,14 @@ function renderQuiz(){
 window.openGame=openGame; window.closeGame=closeGame;
 window.startSnake=startSnake; window.snakeDir=snakeDir;
 window.startTTT=startTTT; window.startMemory=startMemory; window.startQuiz=startQuiz;
+window.togglePassword = function(id, button) {
+  const input = document.getElementById(id);
+
+  if (input.type === "password") {
+    input.type = "text";
+    button.textContent = "🙈";
+  } else {
+    input.type = "password";
+    button.textContent = "👁️";
+  }
+};
