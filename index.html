@@ -27,7 +27,7 @@
   <input id="loginPassword" type="password" placeholder="पासवर्ड" autocomplete="current-password" required>
   <button type="button" onclick="togglePassword('loginPassword', this)">👁️</button>
       </div>
-      <button class="auth-submit" type="button">Sign In</button>
+      <button class="auth-submit" type="submit">Sign In</button>
     </form>
     <form id="signupForm" style="display:none">
       <input id="signupName" type="text" placeholder="आपका नाम" autocomplete="name" minlength="2" maxlength="50" required>
@@ -36,7 +36,7 @@
   <input id="signupPassword" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" autocomplete="new-password" minlength="6" required>
   <button type="button" onclick="togglePassword('signupPassword', this)">👁️</button>
       </div>
-      <button class="auth-submit" type="button">Create Account</button>
+      <button class="auth-submit" type="submit">Create Account</button>
     </form>
     <div class="auth-message" id="authMessage" aria-live="polite"></div>
     <p class="auth-note">आपका पासवर्ड Firebase Authentication संभालता है। इसे Firestore में सेव नहीं किया जाता।</p>
