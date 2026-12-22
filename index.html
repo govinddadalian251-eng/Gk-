@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK~~ Gaming | Premium गेमिंग</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar"><div class="dot"></div><span>By GK~~</span></div>
+
+
+<!-- SIGN UP / LOGIN -->
+<section class="auth-stage" id="authStage">
+<div class="auth-box" id="authBox">
+  <div id="authForms">
+    <div class="auth-brand">GK~~ GAMING</div>
+    <h1 id="authHeading">वापसी पर स्वागत है</h1>
+    <p class="auth-subtitle">अपने गेमिंग अकाउंट में सुरक्षित लॉगिन करें।</p>
+    <div class="auth-tabs">
+      <button type="button" id="showLogin" class="selected">Sign In</button>
+      <button type="button" id="showSignup">Create Account</button>
+    </div>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="ईमेल पता" autocomplete="email" required>
+      <input id="loginPassword" type="password" placeholder="पासवर्ड" autocomplete="current-password" required>
+      <button class="auth-submit" type="submit">Sign In</button>
+    </form>
+    <form id="signupForm" style="display:none">
+      <input id="signupName" type="text" placeholder="आपका नाम" autocomplete="name" minlength="2" maxlength="50" required>
+      <input id="signupEmail" type="email" placeholder="ईमेल पता" autocomplete="email" required>
+      <input id="signupPassword" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" autocomplete="new-password" minlength="6" required>
+      <button class="auth-submit" type="submit">Create Account</button>
+    </form>
+    <div class="auth-message" id="authMessage" aria-live="polite"></div>
+    <p class="auth-note">आपका पासवर्ड Firebase Authentication संभालता है। इसे Firestore में सेव नहीं किया जाता।</p>
+  </div>
+</div>
+</section>
+<div id="appContent">
+<div class="user-pill"><span id="welcomeUser"></span><button class="auth-logout" id="logoutButton" type="button">Logout</button></div>
+<div class="section-title">My Identity</div>
+<div class="identity">
+  <div class="logo" aria-hidden="true">GK</div>
+  <h1>मैं हूँ GK~~</h1>
+  <p>मेरी वेबसाइट पर आपका स्वागत है!</p>
+  <p>सीखना • बनाना • खोजना</p>
+  <div class="tags"><span>तकनीक</span><span>गेमिंग</span><span>वेबसाइट</span></div>
+  <a class="btn" href="mailto:hello@example.com">हैलो कहें</a>
+</div>
+
+<div class="section-title">Music</div>
+<div class="music" id="musicBox">
+  <div class="disc"></div>
+  <div class="song-name" id="songName">मेरा गाना</div>
+  <audio id="songPlayer" controls preload="none">
+    <source id="songSource" src="song.mp3" type="audio/mpeg">
+    तुम्हारा ब्राउज़र ऑडियो सपोर्ट नहीं करता।
+  </audio>
+  <p style="font-size:12px;color:#bbb">अपना गाना चलाने के लिए song.mp3 फाइल इसी HTML फाइल के साथ रखें।</p>
+</div>
+
+<div class="section-title">Game Section</div>
+<div class="hub" id="hub">
+  <div class="cards">
+    <div class="card" onclick="openGame('snake')"><div class="icon">🐍</div><div class="name">Snake</div><div class="desc">सेब खाओ, बड़े हो</div></div>
+    <div class="card" onclick="openGame('ttt')"><div class="icon">❌</div><div class="name">Tic-Tac-Toe</div><div class="desc">दो खिलाड़ी</div></div>
+    <div class="card" onclick="openGame('memory')"><div class="icon">🧠</div><div class="name">Memory Match</div><div class="desc">जोड़े मिलाओ</div></div>
+    <div class="card" onclick="openGame('quiz')"><div class="icon">📚</div><div class="name">GK Quiz</div><div class="desc">सवाल-जवाब</div></div>
+  </div>
+</div>
+
+<div class="screen" id="snakeScreen">
+  <div class="head"><h2>🐍 Snake</h2><button class="btn" onclick="closeGame()">वापस</button></div>
+  <div class="status" id="snakeStatus">स्कोर: 0</div>
+  <canvas id="snakeCanvas" width="300" height="300"></canvas>
+  <div class="dpad">
+    <div class="spacer"></div><button onclick="snakeDir(0,-1)">▲</button><div class="spacer"></div>
+    <button onclick="snakeDir(-1,0)">◀</button><button onclick="snakeDir(0,1)">▼</button><button onclick="snakeDir(1,0)">▶</button>
+  </div>
+  <button class="btn" style="margin-top:14px" onclick="startSnake()">फिर से शुरू</button>
+</div>
+
+<div class="screen" id="tttScreen">
+  <div class="head"><h2>❌ Tic-Tac-Toe</h2><button class="btn" onclick="closeGame()">वापस</button></div>
+  <div class="status" id="tttStatus">X की बारी</div><div id="tttBoard"></div>
+  <button class="btn" onclick="startTTT()">फिर से शुरू</button>
+</div>
+
+<div class="screen" id="memoryScreen">
+  <div class="head"><h2>🧠 Memory Match</h2><button class="btn" onclick="closeGame()">वापस</button></div>
+  <div class="status" id="memoryStatus">जोड़े मिलाओ</div><div id="memoryGrid"></div>
+  <button class="btn" onclick="startMemory()">फिर से शुरू</button>
+</div>
+
+<div class="screen" id="quizScreen">
+  <div class="head"><h2>📚 GK Quiz</h2><button class="btn" onclick="closeGame()">वापस</button></div>
+  <div class="status" id="quizStatus">सवाल 1/5</div><div class="quiz-q" id="quizQuestion"></div><div class="quiz-opts" id="quizOptions"></div>
+  <button class="btn" style="margin-top:16px" onclick="startQuiz()">फिर से शुरू</button>
+</div>
+
+<footer>© 2026 GK~~ | सर्वाधिकार सुरक्षित</footer></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
