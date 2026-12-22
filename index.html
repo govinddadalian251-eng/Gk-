@@ -23,7 +23,10 @@
     </div>
     <form id="loginForm">
       <input id="loginEmail" type="email" placeholder="ईमेल पता" autocomplete="email" required>
-      <input id="loginPassword" type="password" placeholder="पासवर्ड" autocomplete="current-password" required>
+      <div class="password-box">
+  <input id="loginPassword" type="password" placeholder="पासवर्ड" autocomplete="current-password" required>
+  <button type="button" onclick="togglePassword('loginPassword', this)">👁️</button>
+      </div>
       <button class="auth-submit" type="submit">Sign In</button>
     </form>
     <form id="signupForm" style="display:none">
