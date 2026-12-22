@@ -74,6 +74,8 @@ onAuthStateChanged(auth, async (user) => {
     $("authStage").style.display = "grid";
     $("appContent").style.display = "none";
     return;
+    await user.reload();
+const currentUser = auth.currentUser;
   }
 
   try {
