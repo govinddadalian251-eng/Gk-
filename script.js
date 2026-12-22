@@ -255,7 +255,7 @@ const quizData = [
   {q:'किस ग्रह को "लाल ग्रह" कहा जाता है?', opts:['शुक्र','मंगल','बृहस्पति','बुध'], ans:1},
   {q:'प्रकाश की गति कितनी होती है?', opts:['3,00,000 किमी/सेकंड','1,50,000 किमी/सेकंड','1,000 किमी/सेकंड','3,000 किमी/सेकंड'], ans:0}
 ];
-];
+
 let quizIndex,quizScore,quizAnswered;
 function startQuiz(){quizIndex=0;quizScore=0;quizAnswered=false;renderQuiz();}
 function renderQuiz(){
