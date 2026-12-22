@@ -1,4 +1,4 @@
-😊😊 GK~~ Premium Gaming Website
+## GK~~ Premium Gaming Website
 
 ## शामिल सुविधाएँ
 - Firebase Email/Password Sign In और Create Account
