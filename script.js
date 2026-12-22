@@ -50,9 +50,22 @@ $("loginForm").addEventListener("submit", async (event) => {
   try {
     await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
     event.currentTarget.reset();
-  } catch (error) { authError(error); }
+  } catch (error) {
+    const code = error.code;
+    if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+      $("authMessage").textContent = "ईमेल या पासवर्ड गलत है।";
+    } else if (code === "auth/invalid-email") {
+      $("authMessage").textContent = "ईमेल प्रारूप गलत है।";
+    } else if (code === "auth/network-request-failed") {
+      $("authMessage").textContent = "नेटवर्क कनेक्शन जाँचें।";
+    } else {
+      $("authMessage").textContent = "लॉगिन विफल, कृपया पुनः प्रयास करें।";
+    }
+    console.error("लॉगिन त्रुटि:", code, error.message);
+  }
   finally { button.disabled = false; }
 });
+
 $("logoutButton").addEventListener("click", async () => {
   try { await signOut(auth); } catch (error) { $("authMessage").textContent = "Logout नहीं हो पाया।"; }
 });
