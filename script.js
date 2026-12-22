@@ -99,15 +99,16 @@ const currentUser = auth.currentUser;
         const profileRef = doc(db, "users", currentUser.uid);
     const snapshot = await getDoc(profileRef);
 
-    if (!snapshot.exists()) {
-      await setDoc(profileRef, {
-        uid: currentUser.uid,
-        displayName: currentUser.displayName || "",
-        email: currentUser.email || "",
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
-    }
+    
+if (!snapshot.exists()) {
+  await setDoc(profileRef, {
+    uid: currentUser.uid,
+    displayName: currentUser.displayName || "",
+    email: currentUser.email || "",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  }, { merge: true });
+}
 
   } catch (error) {
     console.error("Authentication error:", error);
