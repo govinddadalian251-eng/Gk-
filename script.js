@@ -80,36 +80,7 @@ onAuthStateChanged(auth, async (user) => {
       "स्वागत है, " +
       (currentUser.displayName || currentUser.email) + "!";
 
-    const profileRef = doc(db, "users", currentUser.uid);
-    const snapshot = await getDoc(profileRef);
-
-    if (!snapshot.exists()) {
-      await setDoc(profileRef, {
-        uid: currentUser.uid,
-        displayName: currentUser.displayName || "",
-        email: currentUser.email || "",
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
-    }
-
-  } catch (error) {
-    console.error("Authentication error:", error);
-    $("authStage").style.display = "grid";
-    $("appContent").style.display = "none";
-  }
-});
-
-
-    const profileRef = doc(db,"users",user.uid);
-    const snapshot = await getDoc(profileRef);
-    if (!snapshot.exists()) {
-      await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"",email:user.email||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-    }
-  } catch (error) {
-    console.error("Profile sync error:",error);
-  }
-});
+    
 
 const musicBox = document.getElementById('musicBox');
 const songPlayer = document.getElementById('songPlayer');
